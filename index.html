@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>枫林初语</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* 复旦大学官网风格的藏蓝色背景 */
+            background: linear-gradient(135deg, #003366 0%, #004098 50%, #003366 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Microsoft YaHei", "SimHei", "Helvetica Neue", Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 1;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .title {
+            color: #ffffff;
+            font-size: 4.5rem;
+            font-weight: 300;
+            letter-spacing: 0.5em;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            opacity: 0.95;
+            transition: all 0.3s ease;
+        }
+
+        .title:hover {
+            opacity: 1;
+            text-shadow: 0 4px 30px rgba(255,255,255,0.3);
+            transform: scale(1.02);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            letter-spacing: 0.3em;
+            font-weight: 300;
+        }
+
+        .decoration {
+            width: 120px;
+            height: 120px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            margin: 0 auto 3rem auto;
+            position: relative;
+            animation: rotate 20s linear infinite;
+        }
+
+        .decoration::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; letter-spacing: 0.3em; }
+            .subtitle { font-size: 1rem; }
+            .decoration { width: 80px; height: 80px; }
+        }
+
+        .footer-line {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration"></div>
+        <h1 class="title">枫林初语</h1>
+        <p class="subtitle">FENG LIN CHU YU</p>
+    </div>
+    <div class="footer-line"></div>
+</body>
+</html>
